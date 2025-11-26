@@ -13,6 +13,12 @@ var app = {
     //URL_SERVER: 'http://localhost:1212/index.php?id=',
 
     modal: document.getElementById('modal'),
+    
+    darkModeButton: document.getElementById('darkMode'),
+    bodyDiv: document.getElementById('body'),
+    
+    configToggle: document.getElementById('configToggle'),    
+    config: document.getElementById('config'),    
 
     init: function() {
       //debugger;
@@ -20,6 +26,15 @@ var app = {
       if(localStorage.getItem("_tiempo")){
         app.tiempo = JSON.parse(localStorage.getItem("_tiempo"));
         app.drawTable();
+
+        app.darkModeButton.addEventListener('change', app.changeDarkMode);
+        app.configToggle.addEventListener('click', app.changeConfig);
+
+        var darkModeBool = localStorage.getItem("_tiempo_dark");
+        if (darkModeBool != null && darkModeBool == "true") {
+          app.bodyDiv.classList.add('dark');
+          app.darkModeButton.checked = true;
+        }
 
         // JS devuelve la hora actual en milisegundos, en PHP lo devuelve en segundos
         // la hora la paso a String le quito los 3 últimos caracteres y lo paso a número
@@ -45,6 +60,34 @@ var app = {
             //console.log('Service Worker Registered');
           });
       }
+  },
+
+  changeConfig: function() {
+    if (app.config.classList.contains('show')) {
+      app.config.classList.remove('show');
+    } else {
+      app.config.classList.add('show');
+    }
+
+    if (app.bodyDiv.classList.contains('noscroll')) {
+      app.bodyDiv.classList.remove('noscroll');
+    } else {
+      app.bodyDiv.classList.add('noscroll');
+    }
+  },
+
+  changeDarkMode: function() {
+    var darkModeBool = false;
+    
+    if (app.bodyDiv.classList.contains('dark')) {
+      app.bodyDiv.classList.remove('dark');
+      darkModeBool = false;
+    } else {
+      app.bodyDiv.classList.add('dark');
+      darkModeBool = true;
+    }
+
+    localStorage.setItem("_tiempo_dark", darkModeBool);
   },
 
   realizarLlamada: function() {

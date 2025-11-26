@@ -1,9 +1,10 @@
-var cacheName = 'tiempo-v0.0.094';
+var cacheName = 'tiempo-v0.0.096';
 
 var filesToCache = [
   './',
   './index.html',
   './js/main.js',
+  './img/menu.png',
   './img/icon.png',
   './img/icon-128x128.png',
   './img/icon-144x144.png',
