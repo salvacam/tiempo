@@ -5,10 +5,12 @@ document.addEventListener('DOMContentLoaded', function () {
 var app = {  
     tiempo: null,
     fechaHora: new Date(),
+    clearCacheBtn: document.getElementById('clearCache'),
     actualizar: document.getElementById('actualizar'),
     principalDiv: document.getElementById('principalDiv'),
 
     URL_SERVER: 'https://salvacam.x10.mx/tiempo/backend/index.php?id=',
+    URL_SERVER_CLEAR: 'https://salvacam.x10.mx/tiempo/backend/clear_cache.php?id=',
     //URL_SERVER: 'http://localhost:8000/backend/index.php?id=',
     //URL_SERVER: 'http://localhost:1212/index.php?id=',
 
@@ -51,7 +53,9 @@ var app = {
         app.realizarLlamada();
       }
 
-      app.actualizar.addEventListener('click', app.realizarLlamada);      
+      app.actualizar.addEventListener('click', app.realizarLlamada);    
+
+      app.clearCacheBtn.addEventListener('click', app.clearCache);    
 
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker
@@ -137,7 +141,7 @@ var app = {
     }
   },
 
-  drawTable: function() {    
+  drawTable: function() {  
     app.actualizar.addEventListener('click', app.realizarLlamada);
     app.actualizar.classList.remove('rotate');
     if (app.tiempo.dia != undefined && app.tiempo.dia.length > 0) {      
@@ -278,6 +282,21 @@ var app = {
   //https://stackoverflow.com/questions/37301790/es6-equivalent-of-underscore-findwhere
   myFindWhere: function(array, criteria) {
     return array.find(item => Object.keys(criteria).every(key => item[key] === criteria[key]))
+  },
+
+  clearCache: function () {  
+    let request = new Request(app.URL_SERVER_CLEAR+'18087');
+
+    fetch(request).then((results) => {
+      if (results.status === 200) {
+        alert("Limpiada la cache");
+      } else {      
+        alert("Error al limpiar la cache");
+      }
+    })
+    .catch(function() {    
+      alert("Error al limpiar la cache");
+    });
   }
 
 };
