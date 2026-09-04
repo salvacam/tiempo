@@ -44,7 +44,7 @@ var app = {
         horaActual = horaActual.toString();
         horaActual = horaActual.slice(0,-3);
         horaActual = Number(horaActual);
-        console.log(horaActual);
+        //console.log(horaActual);
         
         //Two hours, 60 seg * 60 min * 2 hour
         if (horaActual > (app.tiempo.hora + 7200)) {
@@ -55,7 +55,7 @@ var app = {
         horaActual = horaActual.toString();
         horaActual = horaActual.slice(0,-3);
         horaActual = Number(horaActual);
-        console.log(horaActual);
+        //console.log(horaActual);
 
         app.tiempo = {};
         app.tiempo.dia = [];
@@ -118,54 +118,66 @@ var app = {
 
     xhr.addEventListener("readystatechange", function () {
       if (this.readyState === 4) {
-        console.log(this.responseText);
+        //console.log(this.responseText);
         var data = JSON.parse(this.responseText);
-        console.log(data.datos);
+        //console.log(data.datos);
 
-        var xhr1 = new XMLHttpRequest();
-        xhr1.addEventListener("readystatechange", function () {
-          if (this.readyState === 4) {
-            console.log(this.responseText);
-            var data = JSON.parse(this.responseText);
-            console.log(data[0].prediccion);
-            app.tiempo.dia = data[0].prediccion.dia;
+        if (this.status === 429) {
+          // Se superó el límite de peticiones
+          app.obtenerDatosGuardados();
+        } else if (this.status >= 200 && this.status < 300) {
+          // Petición exitosa
+          var xhr1 = new XMLHttpRequest();
+          xhr1.addEventListener("readystatechange", function () {
+            if (this.readyState === 4) {
+              //console.log(this.responseText);
+              var data = JSON.parse(this.responseText);
+              //console.log(data[0].prediccion);
+              app.tiempo.dia = data[0].prediccion.dia;
 
-            var xhr2 = new XMLHttpRequest();
-            xhr2.addEventListener("readystatechange", function () {
-              if (this.readyState === 4) {
-                //debugger;
-                console.log(this.responseText);
-                var data = JSON.parse(this.responseText);
-                console.log(data.datos);
+              var xhr2 = new XMLHttpRequest();
+              xhr2.addEventListener("readystatechange", function () {
+                if (this.readyState === 4) {
+                  //debugger;
+                  //console.log(this.responseText);
+                  var data = JSON.parse(this.responseText);
+                  //console.log(data.datos);
 
-                var xhr3 = new XMLHttpRequest();
+                  var xhr3 = new XMLHttpRequest();
 
-                xhr3.addEventListener("readystatechange", function () {
-                  if (this.readyState === 4) {
-                    //debugger;
-                    console.log(this.responseText);
-                    var data = JSON.parse(this.responseText);
-                    console.log(data.datos);
-                    console.log(data[0].prediccion);
-                    app.tiempo.semana = data[0].prediccion.dia;
-                    localStorage.setItem("_tiempo", JSON.stringify(app.tiempo));
-                    app.drawTable();
-                  }
-                }); 
+                  xhr3.addEventListener("readystatechange", function () {
+                    if (this.readyState === 4) {
+                      //debugger;
+                      //console.log(this.responseText);
+                      var data = JSON.parse(this.responseText);
+                      //console.log(data.datos);
+                      //console.log(data[0].prediccion);
+                      app.tiempo.semana = data[0].prediccion.dia;
+                      localStorage.setItem("_tiempo", JSON.stringify(app.tiempo));
+                      app.drawTable();
+                    }
+                  }); 
 
-                xhr3.open("GET", data.datos);
-                xhr3.setRequestHeader("cache-control", "no-cache");
-                xhr3.send();
-              }
-            });    
-            xhr2.open("GET", "https://opendata.aemet.es/opendata/api/prediccion/especifica/municipio/diaria/18087/?api_key=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzYWx2YWNhbXNAZ21haWwuY29tIiwianRpIjoiYTU2ZjkzZWYtZmQyMS00YTY2LWIzYTctNDM1MzU0OGExZGM4IiwiaXNzIjoiQUVNRVQiLCJpYXQiOjE1Mzk5NTI1MzEsInVzZXJJZCI6ImE1NmY5M2VmLWZkMjEtNGE2Ni1iM2E3LTQzNTM1NDhhMWRjOCIsInJvbGUiOiIifQ.ZU_KjGW9u4hR3gWJdKWYxnPm4mOimVjjYHnCvVA_CC4");
-            xhr2.setRequestHeader("cache-control", "no-cache");
-            xhr2.send();
-          }
-        });    
-        xhr1.open("GET", data.datos);
-        xhr1.setRequestHeader("cache-control", "no-cache");
-        xhr1.send();
+                  xhr3.open("GET", data.datos);
+                  xhr3.setRequestHeader("cache-control", "no-cache");
+                  xhr3.send();
+                }
+              });    
+              xhr2.open("GET", "https://opendata.aemet.es/opendata/api/prediccion/especifica/municipio/diaria/18087/?api_key=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzYWx2YWNhbXNAZ21haWwuY29tIiwianRpIjoiYTU2ZjkzZWYtZmQyMS00YTY2LWIzYTctNDM1MzU0OGExZGM4IiwiaXNzIjoiQUVNRVQiLCJpYXQiOjE1Mzk5NTI1MzEsInVzZXJJZCI6ImE1NmY5M2VmLWZkMjEtNGE2Ni1iM2E3LTQzNTM1NDhhMWRjOCIsInJvbGUiOiIifQ.ZU_KjGW9u4hR3gWJdKWYxnPm4mOimVjjYHnCvVA_CC4");
+              xhr2.setRequestHeader("cache-control", "no-cache");
+              xhr2.send();
+            }
+          });    
+          //console.log(data.datos);
+          xhr1.open("GET", data.datos);
+          xhr1.setRequestHeader("cache-control", "no-cache");
+          xhr1.send();
+        } else {
+          // Otros errores (404, 500, etc.)
+          console.error("Error en la petición:", this.status);
+          app.obtenerDatosGuardados();
+        }
+        
       }
     });    
     //xhr.open("GET", "https://opendata.aemet.es/opendata/api/prediccion/especifica/municipio/horaria/18087/?api_key=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzYWx2YWNhbXNAZ21haWwuY29tIiwianRpIjoiMzU4MjY0MDMtNTY2Yy00NjM1LTkyYWItMmQxMmEwOGYwNzM4IiwiaXNzIjoiQUVNRVQiLCJpYXQiOjE3NDk5MzQ4MzksInVzZXJJZCI6IjM1ODI2NDAzLTU2NmMtNDYzNS05MmFiLTJkMTJhMDhmMDczOCIsInJvbGUiOiIifQ.eH967Sv-xllOkWG0HZlYb3tuvu_DjxAAzoWLt4ZSlmM");
