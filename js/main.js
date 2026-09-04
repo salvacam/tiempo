@@ -114,6 +114,28 @@ var app = {
     app.actualizar.removeEventListener('click', app.realizarLlamada);
     app.actualizar.classList.add('rotate');
 
+    let horaActual = app.fechaHora.getTime();
+    horaActual = horaActual.toString();
+    horaActual = horaActual.slice(0,-3);
+    horaActual = Number(horaActual);
+
+    /*
+    console.log(app.tiempo.hora);
+    console.log(app.tiempo.hora + 1300);
+    console.log(horaActual);
+    console.log(localStorage.getItem("_tiempo") && (horaActual <= (app.tiempo.hora + 1300)));
+    */
+    //One hours, 60 seg * 60 min * 1 hour
+    //if (localStorage.getItem("_tiempo") && (horaActual <= (app.tiempo.hora + 1300))) { 
+    if (localStorage.getItem("_tiempo") && (horaActual <= (app.tiempo.hora + 3600))) { 
+      setTimeout(() => {
+        app.actualizar.addEventListener('click', app.realizarLlamada);
+        app.actualizar.classList.remove('rotate');
+      }, 500);
+      return;
+    }
+
+
     var xhr = new XMLHttpRequest();
 
     xhr.addEventListener("readystatechange", function () {
@@ -153,6 +175,13 @@ var app = {
                       //console.log(data.datos);
                       //console.log(data[0].prediccion);
                       app.tiempo.semana = data[0].prediccion.dia;
+
+                      let horaActual = app.fechaHora.getTime();
+                      horaActual = horaActual.toString();
+                      horaActual = horaActual.slice(0,-3);
+                      horaActual = Number(horaActual);
+                      app.tiempo.hora = horaActual;
+
                       localStorage.setItem("_tiempo", JSON.stringify(app.tiempo));
                       app.drawTable();
                     }
