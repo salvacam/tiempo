@@ -125,9 +125,9 @@ var app = {
     console.log(horaActual);
     console.log(localStorage.getItem("_tiempo") && (horaActual <= (app.tiempo.hora + 1300)));
     */
-    //One hours, 60 seg * 60 min * 1 hour
+    //15 min, 60 seg * 15 min
     //if (localStorage.getItem("_tiempo") && (horaActual <= (app.tiempo.hora + 1300))) { 
-    if (localStorage.getItem("_tiempo") && (horaActual <= (app.tiempo.hora + 3600))) { 
+    if (localStorage.getItem("_tiempo") && (horaActual <= (app.tiempo.hora + 900))) { 
       setTimeout(() => {
         app.actualizar.addEventListener('click', app.realizarLlamada);
         app.actualizar.classList.remove('rotate');
