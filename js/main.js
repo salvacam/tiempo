@@ -133,7 +133,7 @@ var app = {
             var xhr2 = new XMLHttpRequest();
             xhr2.addEventListener("readystatechange", function () {
               if (this.readyState === 4) {
-                debugger;
+                //debugger;
                 console.log(this.responseText);
                 var data = JSON.parse(this.responseText);
                 console.log(data.datos);
@@ -142,7 +142,7 @@ var app = {
 
                 xhr3.addEventListener("readystatechange", function () {
                   if (this.readyState === 4) {
-                    debugger;
+                    //debugger;
                     console.log(this.responseText);
                     var data = JSON.parse(this.responseText);
                     console.log(data.datos);
