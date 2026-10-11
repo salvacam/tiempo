@@ -141,8 +141,11 @@ var app = {
     xhr.addEventListener("readystatechange", function () {
       if (this.readyState === 4) {
         //console.log(this.responseText);
-        var data = JSON.parse(this.responseText);
-        //console.log(data.datos);
+        var data = "";
+        if (this.responseText != null && this.responseText != "") {
+          data = JSON.parse(this.responseText);
+          //console.log(data.datos);
+        }
 
         if (this.status === 429) {
           // Se superó el límite de peticiones
@@ -184,6 +187,7 @@ var app = {
 
                       localStorage.setItem("_tiempo", JSON.stringify(app.tiempo));
                       app.drawTable();
+                      app.modal.classList.add('hide');
                     }
                   }); 
 
@@ -209,8 +213,8 @@ var app = {
         
       }
     });    
-    //xhr.open("GET", "https://opendata.aemet.es/opendata/api/prediccion/especifica/municipio/horaria/18087/?api_key=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzYWx2YWNhbXNAZ21haWwuY29tIiwianRpIjoiMzU4MjY0MDMtNTY2Yy00NjM1LTkyYWItMmQxMmEwOGYwNzM4IiwiaXNzIjoiQUVNRVQiLCJpYXQiOjE3NDk5MzQ4MzksInVzZXJJZCI6IjM1ODI2NDAzLTU2NmMtNDYzNS05MmFiLTJkMTJhMDhmMDczOCIsInJvbGUiOiIifQ.eH967Sv-xllOkWG0HZlYb3tuvu_DjxAAzoWLt4ZSlmM");
-    xhr.open("GET", "https://opendata.aemet.es/opendata/api/prediccion/especifica/municipio/horaria/18087/?api_key=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzYWx2YWNhbXNAZ21haWwuY29tIiwianRpIjoiYTU2ZjkzZWYtZmQyMS00YTY2LWIzYTctNDM1MzU0OGExZGM4IiwiaXNzIjoiQUVNRVQiLCJpYXQiOjE1Mzk5NTI1MzEsInVzZXJJZCI6ImE1NmY5M2VmLWZkMjEtNGE2Ni1iM2E3LTQzNTM1NDhhMWRjOCIsInJvbGUiOiIifQ.ZU_KjGW9u4hR3gWJdKWYxnPm4mOimVjjYHnCvVA_CC4");
+    urlXhr = "https://opendata.aemet.es/opendata/api/prediccion/especifica/municipio/horaria/18087/?api_key=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzYWx2YWNhbXNAZ21haWwuY29tIiwianRpIjoiYTU2ZjkzZWYtZmQyMS00YTY2LWIzYTctNDM1MzU0OGExZGM4IiwiaXNzIjoiQUVNRVQiLCJpYXQiOjE1Mzk5NTI1MzEsInVzZXJJZCI6ImE1NmY5M2VmLWZkMjEtNGE2Ni1iM2E3LTQzNTM1NDhhMWRjOCIsInJvbGUiOiIifQ.ZU_KjGW9u4hR3gWJdKWYxnPm4mOimVjjYHnCvVA_CC4";    
+    xhr.open("GET", urlXhr);
     xhr.setRequestHeader("cache-control", "no-cache");
     xhr.send();
 
@@ -257,6 +261,7 @@ var app = {
     if(localStorage.getItem("_tiempo")){
         app.tiempo = JSON.parse(localStorage.getItem("_tiempo"));
         app.drawTable();
+        app.modal.classList.add('hide');
     }
   },
 
