@@ -213,7 +213,7 @@ var app = {
         
       }
     });    
-    urlXhr = "https://opendata.aemet.es/opendata/api/prediccion/especifica/municipio/horaria/18087/?api_key=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzYWx2YWNhbXNAZ21haWwuY29tIiwianRpIjoiYTU2ZjkzZWYtZmQyMS00YTY2LWIzYTctNDM1MzU0OGExZGM4IiwiaXNzIjoiQUVNRVQiLCJpYXQiOjE1Mzk5NTI1MzEsInVzZXJJZCI6ImE1NmY5M2VmLWZkMjEtNGE2Ni1iM2E3LTQzNTM1NDhhMWRjOCIsInJvbGUiOiIifQ.ZU_KjGW9u4hR3gWJdKWYxnPm4mOimVjjYHnCvVA_CC4";    
+    urlXhr = "https://opendata.aemet.es/opendata/api/prediccion/especifica/municipio/horaria/18087/?api_key=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzYWx2YWNhbXNAZ21haWwuY29tIiwianRpIjoiNmQxMmY4YjItNGY4Yi00NjY2LWFjYTUtYThlYzQ3ZjFjYTVmIiwiZXhwIjoxODAyNTY2NjE4LCJpc3MiOiJBRU1FVCIsImlhdCI6MTc5MzkyNjYxOCwidXNlcklkIjoiNmQxMmY4YjItNGY4Yi00NjY2LWFjYTUtYThlYzQ3ZjFjYTVmIiwicm9sZSI6IiJ9.YKZrS-5y0mT6jqZtsmIIzet-koi5LTOYX7fk9B8ClZI";    
     xhr.open("GET", urlXhr);
     xhr.setRequestHeader("cache-control", "no-cache");
     xhr.send();
