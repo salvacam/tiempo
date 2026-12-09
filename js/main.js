@@ -71,7 +71,7 @@ var app = {
 
       app.clearCacheBtn.addEventListener('click', app.clearCache);    
 
-      /*
+      
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker
           .register('service-worker.js')
@@ -79,7 +79,6 @@ var app = {
             //console.log('Service Worker Registered');
           });
       }
-      */
   },
 
   changeConfig: function() {
