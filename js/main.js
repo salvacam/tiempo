@@ -13,6 +13,7 @@ var app = {
     URL_SERVER_CLEAR: 'https://salvacam.x10.mx/tiempo/backend/clear_cache.php?id=',
     //URL_SERVER: 'http://localhost:8000/backend/index.php?id=',
     //URL_SERVER: 'http://localhost:1212/index.php?id=',
+    API_KEY: '',
 
     modal: document.getElementById('modal'),
     
@@ -134,7 +135,7 @@ var app = {
       return;
     }
 
-
+    /*
     var xhr = new XMLHttpRequest();
 
     xhr.addEventListener("readystatechange", function () {
@@ -189,13 +190,15 @@ var app = {
                       app.modal.classList.add('hide');
                     }
                   }); 
+              debugger;
 
                   xhr3.open("GET", data.datos);
                   xhr3.setRequestHeader("cache-control", "no-cache");
                   xhr3.send();
                 }
               });    
-              xhr2.open("GET", "https://opendata.aemet.es/opendata/api/prediccion/especifica/municipio/diaria/18087/?api_key=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzYWx2YWNhbXNAZ21haWwuY29tIiwianRpIjoiYTU2ZjkzZWYtZmQyMS00YTY2LWIzYTctNDM1MzU0OGExZGM4IiwiaXNzIjoiQUVNRVQiLCJpYXQiOjE1Mzk5NTI1MzEsInVzZXJJZCI6ImE1NmY5M2VmLWZkMjEtNGE2Ni1iM2E3LTQzNTM1NDhhMWRjOCIsInJvbGUiOiIifQ.ZU_KjGW9u4hR3gWJdKWYxnPm4mOimVjjYHnCvVA_CC4");
+              debugger;
+              xhr2.open("GET", "https://opendata.aemet.es/opendata/api/prediccion/especifica/municipio/diaria/18087/?api_key="+app.API_KEY);
               xhr2.setRequestHeader("cache-control", "no-cache");
               xhr2.send();
             }
@@ -212,12 +215,13 @@ var app = {
         
       }
     });    
-    urlXhr = "https://opendata.aemet.es/opendata/api/prediccion/especifica/municipio/horaria/18087/?api_key=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzYWx2YWNhbXNAZ21haWwuY29tIiwianRpIjoiNmQxMmY4YjItNGY4Yi00NjY2LWFjYTUtYThlYzQ3ZjFjYTVmIiwiZXhwIjoxODAyNTY2NjE4LCJpc3MiOiJBRU1FVCIsImlhdCI6MTc5MzkyNjYxOCwidXNlcklkIjoiNmQxMmY4YjItNGY4Yi00NjY2LWFjYTUtYThlYzQ3ZjFjYTVmIiwicm9sZSI6IiJ9.YKZrS-5y0mT6jqZtsmIIzet-koi5LTOYX7fk9B8ClZI";    
+    debugger;
+    urlXhr = "https://opendata.aemet.es/opendata/api/prediccion/especifica/municipio/horaria/18087/?api_key="+app.API_KEY;
     xhr.open("GET", urlXhr);
     xhr.setRequestHeader("cache-control", "no-cache");
     xhr.send();
-
-    /*
+    */
+    
     let request = new Request(app.URL_SERVER+'18087');
 
     fetch(request).then((results) => {
@@ -246,7 +250,7 @@ var app = {
       //console.log('error al obtener los datos');
       app.obtenerDatosGuardados();      
     });
-    */
+    
   },
 
   obtenerDatosGuardados: function() {
